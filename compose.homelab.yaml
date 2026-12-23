@@ -3,6 +3,7 @@ services:
     image: mysql:8.0
     container_name: nd-db
     restart: unless-stopped
+    mem_limit: 1g
     command: --log-bin-trust-function-creators=1 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -24,6 +25,7 @@ services:
     image: ghcr.io/tritacle/nettdetektivene/backend:latest
     container_name: nd-backend
     restart: on-failure
+    mem_limit: 1536m
     env_file:
       - .env
     environment:
@@ -47,6 +49,7 @@ services:
     image: ghcr.io/tritacle/nettdetektivene/frontend:latest
     container_name: nd-frontend
     restart: on-failure
+    mem_limit: 128m
     ports:
       - "127.0.0.1:5173:80"
     depends_on:
